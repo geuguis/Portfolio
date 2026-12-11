@@ -316,9 +316,117 @@
       }
 
       .header {
+        position: relative;
         margin-bottom: 48px;
         opacity: 1;
         transform: none;
+      }
+
+      /* Guillermo 3D Character Switcher Card (adapted from interactive-character-switcher-card) */
+      .csc-dock-wrap {
+        position: absolute;
+        top: -6px;
+        left: calc(100% + 44px);
+        width: 204px;
+        z-index: 4;
+      }
+      .csc-card {
+        position: relative;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        display: block;
+        text-align: left;
+        cursor: pointer;
+        outline: none;
+        transform: rotate(2deg);
+        transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .csc-card:hover {
+        transform: rotate(-1deg) translateY(-5px);
+      }
+      .csc-card:focus-visible {
+        outline: 2px solid var(--green);
+        outline-offset: 8px;
+        border-radius: 14px;
+      }
+      .csc-card:disabled {
+        opacity: 0.72;
+        cursor: wait;
+      }
+      .csc-portrait {
+        position: relative;
+        display: block;
+        width: 100%;
+        aspect-ratio: 0.92;
+        overflow: hidden;
+        border-radius: 48% 52% 44% 56% / 42% 48% 52% 58%;
+        background: var(--green-pale);
+        transition: border-radius 0.45s ease, background-color 0.3s ease;
+      }
+      .csc-card:hover .csc-portrait {
+        border-radius: 57% 43% 53% 47% / 50% 55% 45% 50%;
+      }
+      .csc-portrait canvas {
+        position: relative;
+        z-index: 1;
+        width: 100% !important;
+        height: 100% !important;
+        display: block;
+        transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s ease;
+      }
+      .csc-portrait.is-away canvas {
+        opacity: 0;
+        transform: scale(0.85);
+      }
+      .csc-portrait i {
+        position: absolute;
+        z-index: 2;
+        inset: 10px;
+        border: 1px solid color-mix(in srgb, var(--ink) 38%, transparent);
+        border-radius: inherit;
+        pointer-events: none;
+      }
+      .csc-copy {
+        display: block;
+        margin-top: 12px;
+        padding: 0 2px;
+        text-align: center;
+      }
+      .csc-copy b {
+        display: inline-block;
+        white-space: nowrap;
+        font-family: "DM Mono", monospace;
+        font-weight: 700;
+        font-size: 0.84rem;
+        line-height: 1;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding-bottom: 6px;
+        border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+        transition: color 0.2s ease, border-color 0.2s ease;
+      }
+      .csc-card:hover .csc-copy b,
+      .csc-card:focus-visible .csc-copy b {
+        color: var(--green);
+        border-color: var(--green);
+      }
+      @media (max-width: 1019px) {
+        .csc-dock-wrap {
+          position: relative;
+          top: auto;
+          left: auto;
+          width: 164px;
+          margin-top: 24px;
+        }
+        .csc-card {
+          transform: none;
+        }
+        .csc-card:hover {
+          transform: translateY(-3px);
+        }
       }
 
       .eyebrow {
@@ -2488,6 +2596,7 @@
         display: none;
       }
       .qr-modal-footer {
+        position: relative;
         padding: 12px 16px;
         border-top: 1px solid var(--border);
         background: var(--green-pale);
@@ -2496,25 +2605,175 @@
         justify-content: space-between;
         gap: 10px;
       }
-      .qr-target-select {
+      .qr-target-select-native {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+        pointer-events: none;
+      }
+      /* Fluid r-dropdown component (ported natively to Portfolio HTML/CSS/JS) */
+      .r-dd {
+        --dd-surface: #ffffff;
+        --dd-foreground: #111111;
+        --dd-border: #e3e7ec;
+        --dd-ring: rgba(17, 17, 17, 0.16);
+        --dd-muted-foreground: #6d7480;
+        --dd-accent: #f3f5f8;
+        position: relative;
         flex: 1;
         min-width: 0;
-        height: 36px;
+      }
+      [data-theme="dark"] .r-dd {
+        --dd-surface: #111111;
+        --dd-foreground: #f6f3ec;
+        --dd-border: #2b2a25;
+        --dd-ring: rgba(246, 243, 236, 0.18);
+        --dd-muted-foreground: #9a958a;
+        --dd-accent: #1a1a18;
+      }
+      .r-dd-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        height: 38px;
         padding: 0 12px;
-        border-radius: 8px;
-        border: 1px solid var(--border);
-        background: var(--white);
-        color: var(--ink);
+        border-radius: 10px;
+        border: 1px solid var(--dd-border);
+        background: var(--dd-surface);
+        color: var(--dd-foreground);
         font-family: "DM Mono", monospace;
         font-size: 0.75rem;
-        outline: none;
+        font-weight: 500;
+        line-height: 1;
+        text-align: left;
         cursor: pointer;
+        outline: none;
+        touch-action: manipulation;
+        transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease;
       }
-      .qr-target-select:focus-visible {
-        border-color: var(--green);
+      .r-dd-trigger:hover {
+        background: var(--dd-accent);
+      }
+      .r-dd-trigger:active {
+        transform: scale(0.97);
+      }
+      .r-dd-trigger:focus-visible {
+        box-shadow: 0 0 0 2px var(--dd-ring);
+      }
+      .r-dd-value {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+      }
+      .r-dd-chevron {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--dd-muted-foreground);
+        transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .r-dd[data-state="open"] .r-dd-chevron {
+        transform: rotate(180deg);
+      }
+      .r-dd-panel {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(100% + 8px);
+        z-index: 300;
+        padding: 6px;
+        border-radius: 10px;
+        border: 1px solid var(--dd-border);
+        background: var(--dd-surface);
+        box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.28);
+        transform-origin: bottom center;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(6px) scale(0.97);
+        transition: opacity 0.22s cubic-bezier(0.4, 0, 0.6, 1), transform 0.22s cubic-bezier(0.4, 0, 0.6, 1);
+      }
+      .r-dd[data-state="open"] .r-dd-panel {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+        transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .r-dd-list {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .r-dd-highlight {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 36px;
+        border-radius: 8px;
+        background: var(--dd-accent);
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(0);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.2s ease, opacity 0.16s ease;
+      }
+      .r-dd-highlight.is-visible {
+        opacity: 1;
+      }
+      .r-dd-item {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        min-height: 36px;
+        padding: 0 10px;
+        border: none;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--dd-foreground);
+        font-family: "DM Mono", monospace;
+        font-size: 0.74rem;
+        text-align: left;
+        cursor: pointer;
+        outline: none;
+        user-select: none;
+      }
+      .r-dd-item-label {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .r-dd-check {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 16px;
+        height: 16px;
+        color: var(--dd-foreground);
+        opacity: 0;
+        transform: scale(0.75);
+        transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .r-dd-item[aria-selected="true"] .r-dd-check {
+        opacity: 1;
+        transform: scale(1);
       }
       .qr-download-btn {
-        height: 36px;
+        height: 38px;
         padding: 0 14px;
         border-radius: 8px;
         border: 1px solid var(--green);
@@ -3045,6 +3304,16 @@
               <span class="avail-badge-text">Incorporación inmediata</span>
             </div>
           </div>
+          <aside class="csc-dock-wrap" aria-label="Personaje 3D de Guillermo">
+            <button type="button" class="csc-card" id="jvSummonBtn" aria-label="Hacer aparecer a Guillermo 3D">
+              <span class="csc-portrait" id="jvDockPortrait">
+                <i aria-hidden="true"></i>
+              </span>
+              <span class="csc-copy">
+                <b>Guillermo</b>
+              </span>
+            </button>
+          </aside>
         </header>
 
         <div class="divider" aria-hidden="true">
@@ -3905,11 +4174,36 @@
           </div>
         </div>
         <div class="qr-modal-footer">
-          <select class="qr-target-select" id="qrTargetSelect" aria-label="Seleccionar destino del QR">
+          <select class="qr-target-select-native" id="qrTargetSelect" tabindex="-1" aria-hidden="true">
             <option value="https://geuguis.github.io/Portfolio/" data-name="QR-Portfolio-Guillermo-Eugui">Portfolio · Web</option>
             <option value="https://www.linkedin.com/in/guillermoeuguisanchez/" data-name="QR-LinkedIn-Guillermo-Eugui">LinkedIn · Guillermo Eugui</option>
             <option value="https://github.com/geuguis" data-name="QR-GitHub-Guillermo-Eugui">GitHub · @geuguis</option>
           </select>
+          <div class="r-dd" id="qrDropdown" data-state="closed">
+            <button type="button" class="r-dd-trigger" id="qrDropdownTrigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="qrDropdownList" aria-label="Seleccionar destino del QR">
+              <span class="r-dd-value" id="qrDropdownValue">Portfolio · Web</span>
+              <span class="r-dd-chevron" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+            </button>
+            <div class="r-dd-panel" id="qrDropdownPanel">
+              <div class="r-dd-list" id="qrDropdownList" role="listbox" aria-label="Destinos del QR">
+                <span class="r-dd-highlight" id="qrDropdownHighlight" aria-hidden="true"></span>
+                <button type="button" class="r-dd-item" role="option" aria-selected="true" data-value="https://geuguis.github.io/Portfolio/">
+                  <span class="r-dd-item-label">Portfolio · Web</span>
+                  <span class="r-dd-check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                </button>
+                <button type="button" class="r-dd-item" role="option" aria-selected="false" data-value="https://www.linkedin.com/in/guillermoeuguisanchez/">
+                  <span class="r-dd-item-label">LinkedIn · Guillermo Eugui</span>
+                  <span class="r-dd-check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                </button>
+                <button type="button" class="r-dd-item" role="option" aria-selected="false" data-value="https://github.com/geuguis">
+                  <span class="r-dd-item-label">GitHub · @geuguis</span>
+                  <span class="r-dd-check" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                </button>
+              </div>
+            </div>
+          </div>
           <button type="button" class="qr-download-btn" id="qrDownloadBtn">
             <span>Descargar</span>
             <span aria-hidden="true">↓</span>
@@ -5879,7 +6173,7 @@
             let ty = f.hy;
             if (f.st === 'fly' || f.st === 'sit') {
               const p = byId[f.pid];
-              if (p && t < 3.6) {
+              if (p && t < 5.6) {
                 tx = p.x;
                 ty = p.y - p.R * 0.55;
               } else {
@@ -5893,16 +6187,16 @@
               ty = f.ey;
             }
             if (f.st === 'sit') {
-              f.x += (tx - f.x) * 0.25;
-              f.y += (ty - f.y) * 0.25;
-              f.open = 0.25 + 0.65 * Math.abs(Math.cos(t * 4));
+              f.x += (tx - f.x) * 0.16;
+              f.y += (ty - f.y) * 0.16;
+              f.open = 0.25 + 0.65 * Math.abs(Math.cos(t * 2.1));
             } else {
               const dx = tx - f.x;
               const dy = ty - f.y;
               const d = Math.hypot(dx, dy) || 1;
-              f.x += (dx / d) * 2.8;
-              f.y += (dy / d) * 2.8 + Math.sin(t * 14) * 0.8;
-              f.open = Math.abs(Math.cos(t * 16));
+              f.x += (dx / d) * 1.55;
+              f.y += (dy / d) * 1.55 + Math.sin(t * 7.5) * 0.65;
+              f.open = Math.abs(Math.cos(t * 8.5));
               if (f.st === 'fly' && d < 6) f.st = 'sit';
               if (f.st === 'leave' && (f.x < -35 || f.x > W + 35 || f.y < -35)) return false;
             }
@@ -6855,6 +7149,99 @@
       updateSceneTransition(progress);
     });
 
+    // Fluid r-dropdown controller for QR target selector
+    (function initQRDropdown() {
+      const dd = document.getElementById('qrDropdown');
+      const trigger = document.getElementById('qrDropdownTrigger');
+      const valueEl = document.getElementById('qrDropdownValue');
+      const list = document.getElementById('qrDropdownList');
+      const highlight = document.getElementById('qrDropdownHighlight');
+      if (!dd || !trigger || !valueEl || !list || !highlight) return;
+      const items = Array.from(list.querySelectorAll('.r-dd-item'));
+      let ddOpen = false;
+
+      function moveHighlight(el) {
+        if (!el) {
+          highlight.classList.remove('is-visible');
+          return;
+        }
+        highlight.style.transform = 'translateY(' + el.offsetTop + 'px)';
+        highlight.style.height = el.offsetHeight + 'px';
+        highlight.classList.add('is-visible');
+      }
+
+      function setOpen(next) {
+        ddOpen = next;
+        dd.dataset.state = next ? 'open' : 'closed';
+        trigger.setAttribute('aria-expanded', String(next));
+        if (next) {
+          const selected = items.find((it) => it.getAttribute('aria-selected') === 'true') || items[0];
+          requestAnimationFrame(() => {
+            moveHighlight(selected);
+            selected?.focus();
+          });
+        } else {
+          highlight.classList.remove('is-visible');
+        }
+      }
+
+      function selectItem(item) {
+        const val = item.dataset.value;
+        const label = item.querySelector('.r-dd-item-label')?.textContent?.trim() || '';
+        items.forEach((it) => it.setAttribute('aria-selected', String(it === item)));
+        valueEl.textContent = label;
+        if (targetSelect.value !== val) {
+          targetSelect.value = val;
+          targetSelect.dispatchEvent(new Event('change'));
+        }
+        setOpen(false);
+        trigger.focus();
+      }
+
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setOpen(!ddOpen);
+      });
+
+      trigger.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          setOpen(true);
+        }
+      });
+
+      items.forEach((item, idx) => {
+        item.addEventListener('mouseenter', () => moveHighlight(item));
+        item.addEventListener('focus', () => moveHighlight(item));
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectItem(item);
+        });
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            items[(idx + 1) % items.length].focus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            items[(idx - 1 + items.length) % items.length].focus();
+          } else if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectItem(item);
+          } else if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            setOpen(false);
+            trigger.focus();
+          }
+        });
+      });
+
+      list.addEventListener('mouseleave', () => highlight.classList.remove('is-visible'));
+      document.addEventListener('click', (e) => {
+        if (ddOpen && !dd.contains(e.target)) setOpen(false);
+      });
+    })();
+
     window.addEventListener('resize', function () {
       if (isModalOpen) resizeRenderer();
     });
@@ -6868,5 +7255,6 @@
     }
   })();
     </script>
+    <script src="js/avatar-roamer.js" defer></script>
   </body>
 </html>
