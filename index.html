@@ -317,7 +317,7 @@
 
       .header {
         position: relative;
-        margin-bottom: 48px;
+        margin-bottom: 36px;
         opacity: 1;
         transform: none;
       }
@@ -502,7 +502,7 @@
         position: relative;
         width: 220px;
         height: 1px;
-        margin: 32px 0;
+        margin: 24px 0;
         opacity: 1;
         transform: none;
         overflow: visible;
@@ -570,22 +570,8 @@
         text-transform: none;
         color: var(--green);
         margin-bottom: 20px;
-        position: relative;
-        display: inline-block;
-        padding-bottom: 10px;
+        display: block;
       }
-      #stack-label::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        width: 36px;
-        height: 3px;
-        background: var(--green-light);
-        border-radius: 3px;
-        transition: width 0.4s var(--ease-out);
-      }
-      #stack-label:hover::after { width: 100%; }
 
       .dock-stack {
         display: block;
@@ -778,13 +764,9 @@
       .cert-count-badge {
         display: inline-flex;
         align-items: center;
-        padding: 3px 10px;
-        border-radius: 999px;
-        background: var(--white);
-        border: 1px solid var(--border);
         font-family: "DM Mono", monospace;
         font-size: 0.75rem;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.05em;
         color: var(--muted);
       }
 
@@ -896,59 +878,17 @@
 
       .cert-list { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; }
 
-      .cert-wip { border-style: dashed; background: transparent; }
-      .wip-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
+      .cert-wip { border-style: dashed; background: transparent; cursor: default; }
+      .cert-wip:hover { transform: none; border-color: var(--border); }
+      .wip-status {
+        display: inline-block;
         margin-left: 8px;
-        padding: 2px 8px;
-        border-radius: 999px;
-        border: 1px solid var(--green-light);
-        color: var(--green);
+        color: var(--muted);
         font-family: "DM Mono", monospace;
-        font-size: 0.75rem;
-        letter-spacing: 0.1em;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
         vertical-align: middle;
-      }
-      .wip-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--green-light);
-        animation: wipPulse 1.4s ease-in-out infinite;
-      }
-      .wip-bar {
-        position: relative;
-        display: block;
-        height: 6px;
-        margin-top: 6px;
-        border-radius: 999px;
-        background: var(--green-pale);
-        border: 1px solid var(--border);
-        overflow: hidden;
-      }
-      .wip-fill {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: 35%;
-        border-radius: 999px;
-        background: linear-gradient(90deg, var(--green), var(--green-light));
-        animation: wipSlide 1.6s ease-in-out infinite;
-      }
-      @keyframes wipSlide {
-        0%   { transform: translateX(-100%); }
-        100% { transform: translateX(290%); }
-      }
-      @keyframes wipPulse {
-        0%, 100% { opacity: 0.35; transform: scale(0.8); }
-        50%      { opacity: 1;    transform: scale(1.1); }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .wip-fill { animation: none; width: 40%; }
-        .wip-dot { animation: none; }
       }
 
       .links-section {
@@ -1038,7 +978,25 @@
       .projects-trigger .arrow { font-size: 0.9rem; transition: transform 0.2s; }
       .projects-trigger:hover .arrow { transform: translateX(3px); }
 
+      .projects-trigger--primary {
+        padding: 10px 16px;
+        border-radius: 8px;
+        background: var(--green);
+        color: var(--on-accent);
+        border: 1px solid var(--green);
+        transition: background-color 0.2s ease, border-color 0.2s ease, gap 0.2s, transform 0.16s var(--ease-out);
+      }
+      .projects-trigger--primary::after {
+        display: none;
+      }
+      .projects-trigger--primary:hover {
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--white);
+      }
+
       a.projects-trigger { text-decoration: none; }
+      .cv-link { color: var(--muted); }
       .cv-link:hover .arrow { transform: translateY(3px); }
 
       footer {
@@ -1829,7 +1787,7 @@
       }
 
       .projects-header {
-        margin-bottom: 48px;
+        margin-bottom: 36px;
       }
 
       .projects-eyebrow {
@@ -1915,8 +1873,6 @@
         border-radius: 4px;
         border: 1px dashed var(--border);
         background-color: #f3f8f4;
-        -webkit-backdrop-filter: blur(4px);
-        backdrop-filter: blur(4px);
         white-space: nowrap;
         pointer-events: none;
         transition: opacity 0.35s ease, transform 0.35s ease;
@@ -2024,11 +1980,9 @@
         text-transform: uppercase;
         padding: 4px 9px;
         border-radius: 3px;
-        background-color: #111815;
+        background-color: rgba(17, 24, 21, 0.92);
         color: #f9faf7;
         border: 1px solid rgba(255, 255, 255, 0.16);
-        -webkit-backdrop-filter: blur(6px);
-        backdrop-filter: blur(6px);
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
       }
 
@@ -2049,8 +2003,6 @@
         text-transform: uppercase;
         color: #f9faf7;
         background-color: #111815;
-        -webkit-backdrop-filter: blur(6px);
-        backdrop-filter: blur(6px);
         padding: 3px 8px;
         border-radius: 3px;
         border: 1px solid rgba(255, 255, 255, 0.12);
@@ -2122,30 +2074,20 @@
       .project-link {
         font-family: "DM Mono", monospace;
         font-size: 0.75rem;
-        letter-spacing: 0.06em;
-        text-decoration: none;
+        letter-spacing: 0.04em;
+        text-decoration: underline;
+        text-decoration-color: var(--border);
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1px;
         color: var(--ink);
-        display: flex;
+        display: inline-flex;
         align-items: center;
         gap: 5px;
         position: relative;
-        transition: color 0.2s, gap 0.2s, transform 0.16s var(--ease-out);
+        transition: color 0.2s, text-decoration-color 0.2s, transform 0.16s var(--ease-out);
       }
       .project-link:active { transform: scale(0.97); }
-
-      .project-link::after {
-        content: "";
-        position: absolute;
-        bottom: -2px;
-        left: 0;
-        width: 0;
-        height: 1px;
-        background: var(--green-light);
-        transition: width 0.3s;
-      }
-
-      .project-link:hover { color: var(--green); gap: 8px; }
-      .project-link:hover::after { width: 100%; }
+      .project-link:hover { color: var(--green); text-decoration-color: var(--green); }
       .project-link:focus-visible {
         outline: 2px solid var(--green);
         outline-offset: 3px;
@@ -2154,9 +2096,10 @@
 
       .project-link.primary {
         color: var(--green);
+        text-decoration-color: var(--green-light);
       }
-      .project-link.primary:hover { color: #1f4f39; }
-      [data-theme="dark"] .project-link.primary:hover { color: var(--green-light); }
+      .project-link.primary:hover { color: #1f4f39; text-decoration-color: #1f4f39; }
+      [data-theme="dark"] .project-link.primary:hover { color: var(--green-light); text-decoration-color: var(--green-light); }
 
       .projects-top-bar {
         display: flex;
@@ -2480,9 +2423,7 @@
         position: fixed;
         inset: 0;
         z-index: 950;
-        background-color: rgba(15, 21, 18, 0.6);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
+        background-color: rgba(15, 21, 18, 0.78);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -2848,7 +2789,7 @@
 
         gap: 10px;
 
-        cursor: pointer;
+        cursor: default;
 
         contain: none;
 
@@ -2870,6 +2811,26 @@
 
         border-top-color: rgba(255, 255, 255, 0.18);
 
+      }
+
+      .project-card.showcase-row--featured {
+        border: 1px solid var(--green-light);
+        border-left: 3px solid var(--green);
+        border-radius: 12px;
+        background: var(--green-pale);
+        margin-bottom: 12px;
+      }
+      .project-card.showcase-row--featured .showcase-title {
+        font-size: clamp(1.5rem, 3.4vw, 1.85rem);
+      }
+      .project-card.showcase-row--featured .showcase-row-bg {
+        inset: 0;
+        border-radius: 10px;
+      }
+      #projects-view.fx-on .project-card.showcase-row--featured {
+        background: rgba(14, 22, 19, 0.62);
+        border-color: rgba(149, 213, 178, 0.45);
+        border-left-color: #74c69d;
       }
 
       .showcase-row-bg {
@@ -2944,33 +2905,16 @@
       .project-card.showcase-row.fx-focused .showcase-title-line {
         transform: scaleX(1);
       }
-      .showcase-arrow {
-        width: 18px;
-        height: 18px;
-        color: var(--green);
-        opacity: 0;
-        transform: translate3d(-6px, 6px, 0);
-        transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
-        flex: none;
-      }
-      #projects-view.fx-on .showcase-arrow {
-        color: var(--green-light);
-      }
-      .project-card.showcase-row:hover .showcase-arrow,
-      .project-card.showcase-row.fx-focused .showcase-arrow {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
       .showcase-meta-right {
         display: flex;
-        align-items: center;
+        align-items: baseline;
         gap: 10px;
         flex-wrap: wrap;
       }
       .showcase-category {
         font-family: "DM Mono", monospace;
-        font-size: 0.75rem;
-        letter-spacing: 0.08em;
+        font-size: 0.74rem;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
         color: var(--muted);
       }
@@ -2992,100 +2936,85 @@
         position: relative;
         z-index: 1;
         display: flex;
-        align-items: center;
+        align-items: baseline;
         justify-content: space-between;
         gap: 14px;
         flex-wrap: wrap;
-        margin-top: 4px;
+        margin-top: 6px;
       }
       .showcase-tags {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        align-items: center;
+        gap: 4px 0;
       }
       .showcase-tag {
         font-family: "DM Mono", monospace;
-        font-size: 0.75rem;
-        letter-spacing: 0.05em;
-        padding: 2px 8px;
-        border-radius: 4px;
-        border: 1px solid var(--border);
-        color: var(--green);
-        background: rgba(255, 255, 255, 0.45);
+        font-size: 0.74rem;
+        letter-spacing: 0.03em;
+        color: var(--muted);
+      }
+      .showcase-tags .showcase-tag:not(:last-child)::after {
+        content: " · ";
+        color: var(--border);
+        margin: 0 6px;
       }
       [data-theme="dark"] .showcase-tag {
-        background: rgba(15, 21, 18, 0.45);
-        color: var(--green-light);
+        color: var(--muted);
       }
       #projects-view.fx-on .showcase-tag {
+        color: rgba(216, 243, 220, 0.78);
+      }
+      #projects-view.fx-on .showcase-tags .showcase-tag:not(:last-child)::after {
+        color: rgba(255, 255, 255, 0.25);
+      }
+      .showcase-highlight {
+        font-family: "DM Mono", monospace;
+        font-size: 0.74rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--green);
+      }
+      #projects-view.fx-on .showcase-highlight {
         color: #d8f3dc;
-        border-color: rgba(255, 255, 255, 0.2);
-        background: rgba(0, 0, 0, 0.35);
       }
-      .showcase-badge-Accent {
-        border-color: var(--green-light);
-        background: var(--green);
-        color: var(--on-accent);
+      .showcase-title-group .wip-status {
+        margin-left: 2px;
       }
-      [data-theme="dark"] .showcase-badge-Accent {
-        background: rgba(82, 183, 136, 0.16);
-        border-color: var(--green-light);
-        color: #eef2ec;
-      }
-      #projects-view.fx-on .showcase-badge-Accent {
-        background: rgba(82, 183, 136, 0.25);
-        border-color: #74c69d;
-        color: #ffffff;
-      }
-      .showcase-title-group .wip-pill {
-        margin-left: 0;
-        gap: 7px;
-        padding: 3px 10px 3px 8px;
-      }
-      #projects-view.fx-on .wip-pill {
+      #projects-view.fx-on .wip-status {
         color: #d8f3dc;
-        border-color: #74c69d;
-        background: rgba(0, 0, 0, 0.35);
-      }
-      .showcase-title-group .wip-pill .wip-bar {
-        display: inline-block;
-        width: 48px;
-        height: 6px;
-        margin-top: 0;
-        flex: none;
-      }
-      #projects-view.fx-on .showcase-title-group .wip-pill .wip-bar {
-        background: rgba(255, 255, 255, 0.14);
-        border-color: rgba(255, 255, 255, 0.22);
-      }
-      #projects-view.fx-on .showcase-title-group .wip-pill .wip-fill {
-        background: linear-gradient(90deg, #52b788, #bcf0d3);
       }
       .showcase-links {
         display: flex;
         align-items: center;
-        gap: 16px;
+        gap: 18px;
       }
       #projects-view.fx-on .project-link {
         color: #f9faf7;
+        text-decoration-color: rgba(249, 250, 247, 0.55);
+      }
+      #projects-view.fx-on .project-link:hover {
+        color: #d8f3dc;
+        text-decoration-color: #d8f3dc;
       }
       #projects-view.fx-on .project-link.primary {
-        color: #74c69d;
+        color: #d8f3dc;
+        text-decoration-color: rgba(216, 243, 220, 0.8);
       }
       #floating-preview {
         position: fixed;
         top: 0;
         left: 0;
-        width: 280px;
-        height: 176px;
-        border-radius: 12px;
+        width: 276px;
+        height: 164px;
+        border-radius: 10px;
         overflow: hidden;
         pointer-events: none;
         z-index: 120;
         opacity: 0;
-        background: #0f1512;
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.5);
+        background: #111915;
+        border: 1px solid rgba(116, 198, 157, 0.28);
+        box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.55);
         transform: translate3d(0, 0, 0) scale(0.86);
         transition: opacity 0.22s ease-out;
         will-change: transform, opacity;
@@ -3101,8 +3030,8 @@
         width: 100%;
         height: 100%;
         opacity: 0;
-        transform: scale(1.05);
-        transition: opacity 0.26s ease-out, transform 0.26s ease-out;
+        transform: scale(1.03);
+        transition: opacity 0.24s ease-out, transform 0.24s ease-out;
         will-change: opacity, transform;
         backface-visibility: hidden;
       }
@@ -3123,8 +3052,9 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 14px 16px;
-        color: #f9faf7;
+        padding: 15px 16px;
+        background: #111915;
+        color: #eef2ec;
         overflow: hidden;
       }
       .fp-bar {
@@ -3132,21 +3062,10 @@
         align-items: center;
         justify-content: space-between;
         font-family: "DM Mono", monospace;
-        font-size: 0.75rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        opacity: 0.85;
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+        color: #95d5b2;
         z-index: 2;
-      }
-      .fp-dots {
-        display: flex;
-        gap: 4px;
-      }
-      .fp-dots span {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.45);
       }
       .fp-center {
         position: relative;
@@ -3155,17 +3074,17 @@
       }
       .fp-kicker {
         font-family: "DM Mono", monospace;
-        font-size: 0.75rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        opacity: 0.8;
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        color: #a3bdb0;
         margin-bottom: 4px;
       }
       .fp-heading {
         font-family: "DM Serif Display", serif;
-        font-size: 1.35rem;
-        line-height: 1.08;
+        font-size: 1.32rem;
+        line-height: 1.1;
         letter-spacing: -0.01em;
+        color: #f9faf7;
       }
       .fp-bottom {
         position: relative;
@@ -3173,17 +3092,16 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 8px;
         font-family: "DM Mono", monospace;
-        font-size: 0.75rem;
-        letter-spacing: 0.06em;
+        font-size: 0.72rem;
+        letter-spacing: 0.03em;
+        color: #c4cfc8;
         padding-top: 8px;
-        border-top: 1px solid rgba(255, 255, 255, 0.18);
+        border-top: 1px solid rgba(149, 213, 178, 0.18);
       }
-      .fp-pill {
-        padding: 2px 7px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.16);
-        font-size: 0.75rem;
+      .fp-tech {
+        color: #74c69d;
       }
       .floating-preview-shade {
         position: absolute;
@@ -3231,8 +3149,8 @@
     </svg>
     <canvas id="overlay-particles" aria-hidden="true"></canvas>
     <div class="entry-content">
-      <div class="entry-name" id="entry-name-id">Guillermo <em>Eugui</em></div>
-      <div class="entry-tagline">Desarrollo · Código · Diseño</div>
+      <div class="entry-name" id="entry-name-id">Guillermo Eugui</div>
+      <div class="entry-tagline">Back-End · DAM · Sevilla</div>
       <div class="entry-divider" aria-hidden="true">
         <div class="wave-hit"></div>
         <svg class="wave-svg" aria-hidden="true"><path></path></svg>
@@ -3281,7 +3199,6 @@
     <main id="portfolio-view">
       <div class="wrapper">
         <header class="header">
-          <p class="eyebrow">Portfolio · <span class="js-year">2026</span></p>
           <div class="hero-title-wrap" id="heroTitleWrap">
             <h1><em>Guillermo Eugui Sánchez</em></h1>
             <canvas id="hero-garden-canvas" aria-hidden="true"></canvas>
@@ -3404,7 +3321,7 @@
             <button type="button" class="cert-toggle" id="certToggle" aria-expanded="false" aria-controls="certPanel">
               <span class="cert-toggle-left">
                 <span class="cert-toggle-title">Certificaciones</span>
-                <span class="cert-count-badge">2 credenciales · 1 WIP</span>
+                <span class="cert-count-badge">2 credenciales · 1 en curso</span>
               </span>
               <span class="cert-toggle-action" aria-hidden="true">
                 <span class="cert-toggle-hint" id="certToggleHint">Desplegar</span>
@@ -3442,9 +3359,8 @@
                 <div class="cert-card cert-wip" role="group" aria-label="MongoDB, certificación en preparación">
                   <span class="cert-badge"><img src="https://cdn.jsdelivr.net/gh/tandpfun/skill-icons/icons/MongoDB.svg" alt="" width="44" height="44" loading="lazy"></span>
                   <span class="cert-info">
-                    <span class="cert-title">MongoDB <span class="wip-pill"><span class="wip-dot" aria-hidden="true"></span>WIP</span></span>
-                    <span class="cert-meta">Estudiando para conseguir la certificación</span>
-                    <span class="wip-bar" role="progressbar" aria-label="Preparación de la certificación MongoDB en curso" aria-valuetext="En progreso"><span class="wip-fill"></span></span>
+                    <span class="cert-title">MongoDB <span class="wip-status">En curso</span></span>
+                    <span class="cert-meta">Preparando la certificación oficial</span>
                   </span>
                 </div>
               </div>
@@ -3484,7 +3400,7 @@
               </svg>
             </button>
           </div>
-          <button class="projects-trigger" id="openProjects" aria-controls="projects-view" aria-expanded="false">
+          <button class="projects-trigger projects-trigger--primary" id="openProjects" aria-controls="projects-view" aria-expanded="false">
             Proyectos <span class="arrow" aria-hidden="true">→</span>
           </button>
           <a class="projects-trigger cv-link" href="Guillermo_Eugui_CV.pdf" download="Guillermo_Eugui_CV.pdf">
@@ -3521,9 +3437,7 @@
 
         <div class="projects-header">
 
-          <p class="projects-eyebrow">Trabajos · <span class="js-year">2026</span></p>
-
-          <h2 class="projects-title">Mis <em>proyectos</em></h2>
+          <h2 class="projects-title">Mis proyectos</h2>
 
         </div>
 
@@ -3531,7 +3445,7 @@
 
         <div class="showcase-list">
 
-          <article class="project-card showcase-row" data-fx="tarifa" data-preview-src="https://tarifahouse.com/">
+          <article class="project-card showcase-row showcase-row--featured" data-fx="tarifa" data-preview-src="https://tarifahouse.com/">
 
             <div class="showcase-row-bg" aria-hidden="true"></div>
 
@@ -3541,13 +3455,11 @@
 
                 <h3 class="showcase-title">Tarifa House<span class="showcase-title-line" aria-hidden="true"></span></h3>
 
-                <svg class="showcase-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-
               </div>
 
               <div class="showcase-meta-right">
 
-                <span class="showcase-tag showcase-badge-Accent">100/100 LIGHTHOUSE</span>
+                <span class="showcase-highlight">100/100 LIGHTHOUSE</span>
 
                 <span class="showcase-category">Cliente real · Producción</span>
 
@@ -3579,7 +3491,7 @@
 
               <div class="showcase-links">
 
-                <a href="https://tarifahouse.com/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> Tarifa House</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://tarifahouse.com/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> Tarifa House</span></a>
 
               </div>
 
@@ -3599,15 +3511,13 @@
 
                 <h3 class="showcase-title">PayClear<span class="showcase-title-line" aria-hidden="true"></span></h3>
 
-                <span class="wip-pill"><span class="wip-dot" aria-hidden="true"></span>WIP<span class="wip-bar" role="progressbar" aria-label="Desarrollo de PayClear en curso" aria-valuetext="En progreso"><span class="wip-fill"></span></span></span>
-
-                <svg class="showcase-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                <span class="wip-status">En curso</span>
 
               </div>
 
               <div class="showcase-meta-right">
 
-                <span class="showcase-tag showcase-badge-Accent">JAVA + FLUTTER / KOTLIN</span>
+                <span class="showcase-highlight">JAVA + FLUTTER / KOTLIN</span>
 
                 <span class="showcase-category">Proyecto Fin de Grado (DAM)</span>
 
@@ -3639,9 +3549,9 @@
 
               <div class="showcase-links">
 
-                <a href="https://github.com/jesuscabeza25-lab/PayClear-PI" target="_blank" rel="noopener noreferrer" class="project-link primary">Repositorio &amp; Memorias<span class="sr-only"> PayClear</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/jesuscabeza25-lab/PayClear-PI" target="_blank" rel="noopener noreferrer" class="project-link primary">Repositorio &amp; Memorias<span class="sr-only"> PayClear</span></a>
 
-                <a href="https://www.figma.com/make/tw427B0LEsxsFf9xkGl7hG/Maquetacion-Vista-Principal-PI?t=mur4tBSgpFSJc3Sn-1" target="_blank" rel="noopener noreferrer" class="project-link">Prototipo Figma<span class="sr-only"> PayClear</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://www.figma.com/make/tw427B0LEsxsFf9xkGl7hG/Maquetacion-Vista-Principal-PI?t=mur4tBSgpFSJc3Sn-1" target="_blank" rel="noopener noreferrer" class="project-link">Prototipo Figma<span class="sr-only"> PayClear</span></a>
 
               </div>
 
@@ -3661,13 +3571,11 @@
 
                 <h3 class="showcase-title">Freekiland 3D<span class="showcase-title-line" aria-hidden="true"></span></h3>
 
-                <svg class="showcase-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-
               </div>
 
               <div class="showcase-meta-right">
 
-                <span class="showcase-tag showcase-badge-Accent">98/100 LIGHTHOUSE</span>
+                <span class="showcase-highlight">98/100 LIGHTHOUSE</span>
 
                 <span class="showcase-category">Prácticas en empresa</span>
 
@@ -3699,9 +3607,9 @@
 
               <div class="showcase-links">
 
-                <a href="https://geuguis.github.io/Practica-FREEKILAND3D-pagina-web/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> Freekiland 3D</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://geuguis.github.io/Practica-FREEKILAND3D-pagina-web/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> Freekiland 3D</span></a>
 
-                <a href="https://github.com/geuguis/Practica-FREEKILAND3D-pagina-web" target="_blank" rel="noopener noreferrer" class="project-link">Código fuente<span class="sr-only"> Freekiland 3D</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/geuguis/Practica-FREEKILAND3D-pagina-web" target="_blank" rel="noopener noreferrer" class="project-link">Código fuente<span class="sr-only"> Freekiland 3D</span></a>
 
               </div>
 
@@ -3721,13 +3629,11 @@
 
                 <h3 class="showcase-title">RogueGambit<span class="showcase-title-line" aria-hidden="true"></span></h3>
 
-                <svg class="showcase-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-
               </div>
 
               <div class="showcase-meta-right">
 
-                <span class="showcase-tag showcase-badge-Accent">0 DEPENDENCIAS</span>
+                <span class="showcase-highlight">0 DEPENDENCIAS</span>
 
                 <span class="showcase-category">Juego Web · Vanilla JS</span>
 
@@ -3757,9 +3663,9 @@
 
               <div class="showcase-links">
 
-                <a href="https://geuguis.github.io/RogueGambit/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> RogueGambit</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://geuguis.github.io/RogueGambit/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> RogueGambit</span></a>
 
-                <a href="https://github.com/geuguis/RogueGambit" target="_blank" rel="noopener noreferrer" class="project-link">Código fuente<span class="sr-only"> RogueGambit</span> <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/geuguis/RogueGambit" target="_blank" rel="noopener noreferrer" class="project-link">Código fuente<span class="sr-only"> RogueGambit</span></a>
 
               </div>
 
@@ -3799,13 +3705,11 @@
 
                   <h3 class="showcase-title">Catán Web<span class="showcase-title-line" aria-hidden="true"></span></h3>
 
-                  <svg class="showcase-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-
                 </div>
 
                 <div class="showcase-meta-right">
 
-                  <span class="showcase-tag showcase-badge-Accent">GRAFO HEXAGONAL SVG</span>
+                  <span class="showcase-highlight">GRAFO HEXAGONAL SVG</span>
 
                   <span class="showcase-category">Juego de Mesa · Vanilla JS</span>
 
@@ -3835,9 +3739,9 @@
 
                 <div class="showcase-links">
 
-                  <a href="https://geuguis.github.io/CATAN-Web/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> Catán Web</span> <span aria-hidden="true">↗</span></a>
+                  <a href="https://geuguis.github.io/CATAN-Web/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> Catán Web</span></a>
 
-                  <a href="https://github.com/geuguis/CATAN-Web" target="_blank" rel="noopener noreferrer" class="project-link">Código fuente<span class="sr-only"> Catán Web</span> <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/geuguis/CATAN-Web" target="_blank" rel="noopener noreferrer" class="project-link">Código fuente<span class="sr-only"> Catán Web</span></a>
 
                 </div>
 
@@ -3857,13 +3761,11 @@
 
                   <h3 class="showcase-title">Landing Page Temática Balatro<span class="showcase-title-line" aria-hidden="true"></span></h3>
 
-                  <svg class="showcase-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-
                 </div>
 
                 <div class="showcase-meta-right">
 
-                  <span class="showcase-tag showcase-badge-Accent">WEBGL SHADER</span>
+                  <span class="showcase-highlight">WEBGL SHADER</span>
 
                   <span class="showcase-category">Encargo a medida</span>
 
@@ -3893,9 +3795,9 @@
 
                 <div class="showcase-links">
 
-                  <a href="https://geuguis.github.io/LandingPage-003/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> Landing Page Temática Balatro</span> <span aria-hidden="true">↗</span></a>
+                  <a href="https://geuguis.github.io/LandingPage-003/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> Landing Page Temática Balatro</span></a>
 
-                  <a href="https://github.com/geuguis/LandingPage-003" target="_blank" rel="noopener noreferrer" class="project-link">Código fuente<span class="sr-only"> Landing Page Temática Balatro</span> <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/geuguis/LandingPage-003" target="_blank" rel="noopener noreferrer" class="project-link">Código fuente<span class="sr-only"> Landing Page Temática Balatro</span></a>
 
                 </div>
 
@@ -3915,13 +3817,11 @@
 
                   <h3 class="showcase-title">Portfolio con Next.js<span class="showcase-title-line" aria-hidden="true"></span></h3>
 
-                  <svg class="showcase-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-
                 </div>
 
                 <div class="showcase-meta-right">
 
-                  <span class="showcase-tag showcase-badge-Accent">RENDER 3D</span>
+                  <span class="showcase-highlight">RENDER 3D</span>
 
                   <span class="showcase-category">Next.js 15 + Three.js</span>
 
@@ -3931,7 +3831,7 @@
 
               <p class="showcase-desc">
 
-                Portfolio construido con Next.js 15 y Three.js para renderizado 3D en navegador. Diseño sobrio con Tailwind CSS y Shadcn/UI, soporte de modo oscuro, accesibilidad y arquitectura orientada a rendimiento.
+                Portfolio construido con Next.js 15 y Three.js para renderizado 3D en navegador. Maquetado con Tailwind CSS y Shadcn/UI, con modo oscuro y navegación accesible por teclado.
 
               </p>
 
@@ -3951,9 +3851,9 @@
 
                 <div class="showcase-links">
 
-                  <a href="https://geuguis.github.io/DEMO-PortfolioWith-Nextjs/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> Portfolio con Next.js</span> <span aria-hidden="true">↗</span></a>
+                  <a href="https://geuguis.github.io/DEMO-PortfolioWith-Nextjs/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> Portfolio con Next.js</span></a>
 
-                  <a href="https://github.com/geuguis/DEMO-PortfolioWith-Nextjs" target="_blank" rel="noopener noreferrer" class="project-link">Código fuente<span class="sr-only"> Portfolio con Next.js</span> <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/geuguis/DEMO-PortfolioWith-Nextjs" target="_blank" rel="noopener noreferrer" class="project-link">Código fuente<span class="sr-only"> Portfolio con Next.js</span></a>
 
                 </div>
 
@@ -3973,13 +3873,11 @@
 
                   <h3 class="showcase-title">Landing Page Cyberpunk<span class="showcase-title-line" aria-hidden="true"></span></h3>
 
-                  <svg class="showcase-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-
                 </div>
 
                 <div class="showcase-meta-right">
 
-                  <span class="showcase-tag showcase-badge-Accent">GLSL SHADERS</span>
+                  <span class="showcase-highlight">GLSL SHADERS</span>
 
                   <span class="showcase-category">WebGL · 60 FPS GPU</span>
 
@@ -3989,7 +3887,7 @@
 
               <p class="showcase-desc">
 
-                Demo experimental de ingeniería frontend pura. El fondo líquido y las ondas al clic se calculan directamente en la GPU mediante shaders GLSL. Estética HUD con telemetría en vivo optimizada con requestAnimationFrame sin frameworks.
+                Escena interactiva en WebGL sin frameworks: el fondo líquido y las ondas al hacer clic se calculan en GPU mediante shaders GLSL y un bucle propio con requestAnimationFrame.
 
               </p>
 
@@ -4009,9 +3907,9 @@
 
                 <div class="showcase-links">
 
-                  <a href="https://geuguis.github.io/Demo-LandingPage002/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> Landing Page Cyberpunk</span> <span aria-hidden="true">↗</span></a>
+                  <a href="https://geuguis.github.io/Demo-LandingPage002/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> Landing Page Cyberpunk</span></a>
 
-                  <a href="https://github.com/geuguis/Demo-LandingPage002" target="_blank" rel="noopener noreferrer" class="project-link">Código fuente<span class="sr-only"> Landing Page Cyberpunk</span> <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/geuguis/Demo-LandingPage002" target="_blank" rel="noopener noreferrer" class="project-link">Código fuente<span class="sr-only"> Landing Page Cyberpunk</span></a>
 
                 </div>
 
@@ -4031,13 +3929,11 @@
 
                   <h3 class="showcase-title">Steam Workshop: Mods &amp; Minijuegos<span class="showcase-title-line" aria-hidden="true"></span></h3>
 
-                  <svg class="showcase-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-
                 </div>
 
                 <div class="showcase-meta-right">
 
-                  <span class="showcase-tag showcase-badge-Accent">LUA SCRIPTING</span>
+                  <span class="showcase-highlight">LUA SCRIPTING</span>
 
                   <span class="showcase-category">Modding · Game Dev</span>
 
@@ -4067,7 +3963,7 @@
 
                 <div class="showcase-links">
 
-                  <a href="https://steamcommunity.com/id/WarioWaaa/myworkshopfiles/?appid=4000" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver Workshop<span class="sr-only"> Steam Workshop: Mods &amp; Minijuegos</span> <span aria-hidden="true">↗</span></a>
+                  <a href="https://steamcommunity.com/id/WarioWaaa/myworkshopfiles/?appid=4000" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver Workshop<span class="sr-only"> Steam Workshop: Mods &amp; Minijuegos</span></a>
 
                 </div>
 
@@ -4087,13 +3983,11 @@
 
                   <h3 class="showcase-title">Club Atlético El Plantinar<span class="showcase-title-line" aria-hidden="true"></span></h3>
 
-                  <svg class="showcase-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-
                 </div>
 
                 <div class="showcase-meta-right">
 
-                  <span class="showcase-tag showcase-badge-Accent">PURO CSS</span>
+                  <span class="showcase-highlight">PURO CSS</span>
 
                   <span class="showcase-category">Web Deportiva</span>
 
@@ -4121,9 +4015,9 @@
 
                 <div class="showcase-links">
 
-                  <a href="https://geuguis.github.io/Primer-reto-web/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> Club Atlético El Plantinar</span> <span aria-hidden="true">↗</span></a>
+                  <a href="https://geuguis.github.io/Primer-reto-web/" target="_blank" rel="noopener noreferrer" class="project-link primary">Ver en vivo<span class="sr-only"> Club Atlético El Plantinar</span></a>
 
-                  <a href="https://github.com/geuguis/Primer-reto-web" target="_blank" rel="noopener noreferrer" class="project-link">Código fuente<span class="sr-only"> Club Atlético El Plantinar</span> <span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/geuguis/Primer-reto-web" target="_blank" rel="noopener noreferrer" class="project-link">Código fuente<span class="sr-only"> Club Atlético El Plantinar</span></a>
 
                 </div>
 
@@ -5395,76 +5289,67 @@
 
         const PREVIEW_THEMES = {
           tarifa: {
-            bg: 'radial-gradient(circle at 80% 20%, rgba(253,224,71,0.55), transparent 45%), linear-gradient(145deg, #0284c7 0%, #0d9488 55%, #d97706 100%)',
-            domain: 'tarifahouse.com',
-            kicker: 'Alquiler Vacacional · 8 Páginas',
+            context: 'tarifahouse.com',
+            kicker: 'Alquiler vacacional · 8 páginas',
             title: 'Tarifa House',
             metric: '100/100 Lighthouse',
-            tag: '-50% Peso'
+            tech: '-50% peso'
           },
           payclear: {
-            bg: 'radial-gradient(circle at 86% 20%, rgba(188,240,211,0.24) 0%, rgba(188,240,211,0.06) 36%, transparent 62%), linear-gradient(135deg, #173e34 0%, #102f27 100%)',
-            domain: 'payclear.app // tfg',
-            kicker: 'Gastos Grupales · Sin Registro',
+            context: 'github.com · TFG DAM',
+            kicker: 'Gastos grupales · Sin registro',
             title: 'PayClear',
-            metric: '100% Local-First',
-            tag: 'Java + Flutter'
+            metric: 'Local-First',
+            tech: 'Java · Flutter'
           },
           freeki: {
-            bg: 'radial-gradient(circle at 20% 20%, rgba(45,212,191,0.45), transparent 50%), radial-gradient(circle at 80% 80%, rgba(168,85,247,0.45), transparent 55%), #091210',
-            domain: 'freekiland3d.studio',
+            context: 'github.io · Prácticas',
             kicker: 'Catálogo 3D + Carrito SQL',
             title: 'Freekiland 3D',
             metric: '98/100 Lighthouse',
-            tag: 'JS + SQL'
+            tech: 'JS · SQL'
           },
           rogue: {
-            bg: 'radial-gradient(circle at 50% 35%, rgba(147,51,234,0.45), transparent 60%), repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50%/36px 36px',
-            domain: 'roguegambit.game',
-            kicker: 'Tablero Táctico 5x5 · IA',
-            title: 'RogueGambit ♔',
-            metric: '0 Dependencias',
-            tag: 'Web Audio'
+            context: 'github.io · Juego Web',
+            kicker: 'Tablero táctico 5×5 · IA',
+            title: 'RogueGambit',
+            metric: '0 dependencias',
+            tech: 'Canvas · Web Audio'
           },
           catan: {
-            bg: 'radial-gradient(circle at 50% 40%, rgba(217,119,6,0.45), rgba(12,25,38,0.96) 80%), #0c1926',
-            domain: 'catan-web.board',
-            kicker: '19 Hexágonos · 54 Nodos',
-            title: 'Catán Web ⬡',
-            metric: 'Grafo Axial (q,r)',
-            tag: 'DFS Ruta'
+            context: 'github.io · Juego de Mesa',
+            kicker: '19 hexágonos · 54 nodos',
+            title: 'Catán Web',
+            metric: 'Grafo axial (q, r)',
+            tech: 'SVG · DFS'
           },
           balatro: {
-            bg: 'radial-gradient(circle at 30% 30%, rgba(220,38,38,0.65), transparent 55%), radial-gradient(circle at 75% 70%, rgba(37,99,235,0.6), transparent 60%), #12090d',
-            domain: 'balatro.shader',
-            kicker: 'GLSL Shader + Física 3D',
+            context: 'github.io · Encargo',
+            kicker: 'Shader WebGL + Física 3D',
             title: 'Balatro UI',
-            metric: 'WebGL Custom',
-            tag: '60 FPS'
+            metric: 'WebGL propio',
+            tech: 'GLSL · JS'
           },
           nextjs: {
-            bg: 'radial-gradient(ellipse at 50% 100%, rgba(56,189,248,0.5), rgba(249,115,22,0.35) 45%, #050508 75%)',
-            domain: 'nextjs-3d.demo',
+            context: 'github.io · Demo 3D',
             kicker: 'App Router · Shadcn/UI',
             title: 'Next.js 15 + 3D',
-            metric: 'Three.js Render',
-            tag: 'Tailwind'
+            metric: 'Renderizado 3D',
+            tech: 'Three.js'
           },
           cyber: {
-            bg: 'linear-gradient(135deg, #050510 0%, #0f172a 55%, #042f2e 100%)',
-            domain: 'sys::online // gpu',
-            kicker: ' Ondas Líquidas en GPU',
-            title: 'Cyberpunk HUD',
-            metric: 'GLSL Fragment',
-            tag: '60 FPS'
+            context: 'github.io · WebGL',
+            kicker: 'Ondas líquidas en GPU',
+            title: 'Landing Cyberpunk',
+            metric: 'Fragment Shader',
+            tech: 'GLSL · Vanilla JS'
           },
           plantinar: {
-            bg: 'linear-gradient(160deg, #ff5e57 0%, #2e2e50 48%, #1e1e38 100%)',
-            domain: 'ca-elplantinar.es',
-            kicker: 'Maquetación Puro CSS',
+            context: 'github.io · Web Deportiva',
+            kicker: 'Maquetación sin frameworks',
             title: 'C.A. El Plantinar',
-            metric: '0 Frameworks',
-            tag: 'Responsive'
+            metric: 'HTML5 + CSS3',
+            tech: 'Responsive'
           }
         };
 
@@ -5496,24 +5381,15 @@
             const theme = PREVIEW_THEMES[fx] || PREVIEW_THEMES.tarifa;
             const box = document.createElement('div');
             box.className = 'fp-card';
-            box.style.background = theme.bg;
             box.innerHTML =
-              '<div class="fp-bar"><div class="fp-dots"><span></span><span></span><span></span></div><span>' + theme.domain + '</span></div>' +
+              '<div class="fp-bar"><span>' + theme.context + '</span></div>' +
               '<div class="fp-center"><div class="fp-kicker">' + theme.kicker + '</div><div class="fp-heading">' + theme.title + '</div></div>' +
-              '<div class="fp-bottom"><span>' + theme.metric + '</span><span class="fp-pill">' + theme.tag + '</span></div>';
+              '<div class="fp-bottom"><span>' + theme.metric + '</span><span class="fp-tech">' + theme.tech + '</span></div>';
             slot.appendChild(box);
           }
 
           floatingPreview.insertBefore(slot, floatingPreview.firstChild);
           slots.push(slot);
-
-          card.addEventListener('click', function (e) {
-            if (e.target.closest('a')) return;
-            const primary = card.querySelector('.project-link.primary');
-            if (primary && primary.href) {
-              window.open(primary.href, '_blank', 'noopener,noreferrer');
-            }
-          });
         });
 
         function animateFloating(now) {
